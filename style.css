@@ -6,3 +6,484 @@ a{text-decoration:none;color:inherit}.topbar{height:66px;position:fixed;top:0;le
 footer{width:min(1120px,88%);margin:auto;display:flex;align-items:center;gap:30px;padding:25px 0;color:#6f879f}footer .brand{min-width:190px}.footer-links{display:flex;gap:12px;flex:1}.footer-links a,footer>p{font-size:8px}.footer-links a:hover{color:#08caff}
 @keyframes spin{to{transform:rotate(360deg)}}@media(max-width:950px){.topbar{padding:0 18px}.brand{min-width:auto}.download{display:none}nav{display:none;position:absolute;top:66px;left:10px;right:10px;background:rgba(2,11,21,.97);border:1px solid var(--line);border-radius:12px;flex-direction:column;padding:10px}nav.open{display:flex}nav a{text-align:center}.hamburger{display:block;margin-left:auto}.hero{grid-template-columns:1fr;padding-top:115px}.hero-photo{height:420px}.skill-grid{grid-template-columns:repeat(4,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr 1fr}.quote{grid-column:1/-1;min-height:160px}.lower{grid-template-columns:1fr}.journey-box{grid-template-columns:repeat(3,1fr);gap:25px}.journey-line{display:none}.contact-grid{grid-template-columns:1fr}.contact-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.contact-info>p{grid-column:1/-1}}
 @media(max-width:600px){.hero{padding-left:20px;padding-right:20px}.hero h1{font-size:50px}.hero-photo{height:380px}.photo-circle{width:210px;height:210px}.ring-a{width:245px;height:245px}.ring-b{width:290px;height:290px}.ring-c{width:340px;height:340px}.platform{width:285px}.ai-hud{right:-5px;top:20px}.floating-code{left:-5px;bottom:60px}.section{width:92%;padding:45px 0}.about-grid{grid-template-columns:1fr}.quote{grid-column:auto}.skill-grid{grid-template-columns:repeat(3,1fr)}.project-grid{grid-template-columns:1fr}.journey-box{grid-template-columns:repeat(2,1fr)}.contact-info{display:block}.form-row{grid-template-columns:1fr}.footer-links{display:none}footer{justify-content:center;flex-wrap:wrap}.hero .social{flex-wrap:wrap}.actions{flex-wrap:wrap}}
+
+
+/* ================================
+   MOBILE RESPONSIVE FIX
+   ================================ */
+
+@media (max-width: 600px) {
+
+  /* Prevent horizontal overflow */
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* ---------- NAVBAR ---------- */
+
+  .topbar {
+    height: 60px;
+    padding: 0 15px;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .brand strong {
+    font-size: 11px;
+  }
+
+  .brand small {
+    font-size: 8px;
+  }
+
+  .hamburger {
+    display: block;
+    margin-left: auto;
+    font-size: 24px;
+    padding: 5px;
+  }
+
+  nav {
+    top: 60px;
+    left: 10px;
+    right: 10px;
+    padding: 12px;
+    gap: 2px;
+  }
+
+  nav a {
+    font-size: 11px;
+    padding: 11px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .hero {
+    min-height: auto;
+    padding: 105px 18px 35px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hello {
+    font-size: 10px;
+    padding: 7px 11px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 13vw, 58px);
+    line-height: 1;
+    letter-spacing: -2.5px;
+  }
+
+  .hero h2 {
+    font-size: 22px;
+    margin-top: 12px;
+  }
+
+  .hero h3 {
+    font-size: 12px;
+  }
+
+  .hero p {
+    font-size: 10px;
+    line-height: 1.7;
+    max-width: 330px;
+    margin: 0 auto;
+  }
+
+  /* Remove forced desktop line break */
+  .hero p br {
+    display: none;
+  }
+
+  /* ---------- SKILL PILLS ---------- */
+
+  .pills {
+    justify-content: center;
+    gap: 5px;
+    margin: 15px 0;
+  }
+
+  .pills span {
+    font-size: 8px;
+    padding: 6px 8px;
+  }
+
+  /* ---------- BUTTONS ---------- */
+
+  .actions {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .actions .btn {
+    flex: 1;
+    min-width: 135px;
+    padding: 12px 10px;
+    font-size: 9px;
+  }
+
+  /* ---------- SOCIAL ---------- */
+
+  .social {
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+  .social a {
+    font-size: 9px;
+  }
+
+  /* ---------- HERO PHOTO ---------- */
+
+  .hero-photo {
+    width: 100%;
+    height: 330px;
+    margin-top: 10px;
+  }
+
+  .photo-circle {
+    width: 190px;
+    height: 190px;
+    border-width: 3px;
+  }
+
+  .ring-a {
+    width: 220px;
+    height: 220px;
+  }
+
+  .ring-b {
+    width: 270px;
+    height: 270px;
+  }
+
+  .ring-c {
+    width: 315px;
+    height: 315px;
+  }
+
+  .platform {
+    width: 250px;
+    height: 38px;
+    bottom: 32px;
+  }
+
+  .platform span {
+    width: 9px;
+    height: 9px;
+  }
+
+  .platform span:nth-child(1) {
+    left: 35px;
+  }
+
+  .platform span:nth-child(2) {
+    left: 120px;
+  }
+
+  .platform span:nth-child(3) {
+    right: 35px;
+  }
+
+  /* HUD stays inside screen */
+
+  .ai-hud {
+    width: 115px;
+    right: 0;
+    top: 5px;
+    padding: 10px;
+  }
+
+  .ai-hud b {
+    font-size: 10px;
+  }
+
+  .ai-hud small {
+    font-size: 6px;
+  }
+
+  .floating-code {
+    left: 0;
+    bottom: 55px;
+    font-size: 8px;
+    padding: 8px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+
+  .section {
+    width: 92%;
+    padding: 40px 0;
+  }
+
+  .section-title {
+    gap: 9px;
+    margin-bottom: 18px;
+  }
+
+  .section-title h2 {
+    font-size: 20px;
+  }
+
+  .section-title p {
+    font-size: 8px;
+  }
+
+  .section-title > a {
+    font-size: 8px;
+  }
+
+  /* ---------- ABOUT ---------- */
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .about-copy {
+    padding: 18px;
+  }
+
+  .about-copy p {
+    font-size: 10px;
+  }
+
+  .quick {
+    padding: 17px;
+  }
+
+  .quote {
+    min-height: 145px;
+    padding: 20px;
+  }
+
+  .quote strong {
+    font-size: 15px;
+  }
+
+  /* ---------- SKILLS ---------- */
+
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .skill {
+    padding: 14px 5px;
+  }
+
+  .skill strong {
+    font-size: 21px;
+  }
+
+  .skill b {
+    font-size: 8px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .project-art {
+    height: 145px;
+  }
+
+  .project h3 {
+    font-size: 14px;
+  }
+
+  .project p {
+    font-size: 9px;
+  }
+
+  /* ---------- JOURNEY ---------- */
+
+  .journey-box {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 8px;
+    padding: 20px 10px;
+  }
+
+  .step i {
+    width: 32px;
+    height: 32px;
+  }
+
+  .step b {
+    font-size: 8px;
+  }
+
+  .step small {
+    font-size: 6px;
+  }
+
+  .step em {
+    font-size: 6px;
+  }
+
+  /* ---------- LOWER ---------- */
+
+  .lower {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .edu {
+    padding: 15px;
+  }
+
+  /* ---------- CONTACT ---------- */
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .contact-info {
+    display: block;
+  }
+
+  .contact-card {
+    padding: 12px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 14px;
+  }
+
+  .contact-form .btn {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  /* ---------- FOOTER ---------- */
+
+  footer {
+    width: 92%;
+    padding: 25px 0;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  footer .brand {
+    justify-content: center;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 8px;
+  }
+
+  footer > p {
+    font-size: 7px;
+  }
+}
+
+
+/* ================================
+   VERY SMALL PHONES
+   ================================ */
+
+@media (max-width: 380px) {
+
+  .hero {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+
+  .hero-photo {
+    height: 300px;
+  }
+
+  .photo-circle {
+    width: 165px;
+    height: 165px;
+  }
+
+  .ring-a {
+    width: 195px;
+    height: 195px;
+  }
+
+  .ring-b {
+    width: 235px;
+    height: 235px;
+  }
+
+  .ring-c {
+    width: 280px;
+    height: 280px;
+  }
+
+  .platform {
+    width: 220px;
+  }
+
+  .ai-hud {
+    width: 105px;
+    right: -3px;
+  }
+
+  .floating-code {
+    font-size: 7px;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .journey-box {
+    grid-template-columns: 1fr 1fr;
+  }
+}

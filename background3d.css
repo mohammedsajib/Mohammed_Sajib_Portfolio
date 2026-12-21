@@ -97,3 +97,18 @@ nav a{ font-size:13px; padding:12px 13px; font-weight:600; }
 @media (max-width:950px){
   nav a{ font-size:14px; padding:13px; }
 }
+
+/* Animated colorful typed title */
+#typed-title{
+  background:linear-gradient(90deg,#08c9ff,#7c5cff,#ff5ca8,#36f0a5,#08c9ff);
+  background-size:300% 100%;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  animation:titleColors 6s linear infinite;
+}
+@keyframes titleColors{
+  from{ background-position:0% 50%; }
+  to{ background-position:300% 50%; }
+}
+.type-cursor{ color:#08c9ff; animation:cursorBlink .8s steps(1) infinite; }
+@keyframes cursorBlink{ 50%{ opacity:0; } }

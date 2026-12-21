@@ -77,27 +77,6 @@ body::after{
   to{ transform:translateY(-34px) scale(1.05); }
 }
 
-/* Hero rings tilted in 3D like orbiting planets */
-.hero-photo{ perspective:900px; }
-.ring-a{ transform:rotateX(58deg); animation:ringOrbitA 14s linear infinite; }
-.ring-b{ transform:rotateX(64deg) rotateZ(12deg); }
-.ring-c{ transform:rotateX(70deg) rotateZ(-10deg); }
-@keyframes ringOrbitA{
-  from{ transform:rotateX(58deg) rotateZ(0deg); }
-  to{ transform:rotateX(58deg) rotateZ(360deg); }
-}
-.photo-circle{ animation:photoFloat 5s ease-in-out infinite; }
-@keyframes photoFloat{
-  0%,100%{ transform:translateY(0); }
-  50%{ transform:translateY(-12px); }
-}
-.ai-hud{ animation:hudFloat 6s ease-in-out infinite; }
-.floating-code{ animation:hudFloat 7s ease-in-out infinite reverse; }
-@keyframes hudFloat{
-  0%,100%{ transform:translateY(0); }
-  50%{ transform:translateY(-9px); }
-}
-
 /* Cards lift with a 3D tilt on hover */
 .card{ transform-style:preserve-3d; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
 .skill:hover,.project:hover{
@@ -107,5 +86,5 @@ body::after{
 
 @media (prefers-reduced-motion: reduce){
   .space,.stars,.stars::after,body::before,body::after,
-  .ring-a,.photo-circle,.ai-hud,.floating-code{ animation:none !important; }
+  
 }

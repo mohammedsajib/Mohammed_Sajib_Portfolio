@@ -1,0 +1,111 @@
+/* ===== 3D animated background ===== */
+
+/* Deep space gradient with slow-moving nebula glows */
+.space{
+  background:
+    radial-gradient(ellipse 60% 45% at 75% 15%, rgba(0,140,255,.22), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 80%, rgba(120,60,255,.16), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 50% 50%, rgba(0,220,255,.08), transparent 65%),
+    linear-gradient(180deg,#01040c 0%,#020a14 45%,#03101f 100%);
+  animation: nebulaDrift 26s ease-in-out infinite alternate;
+}
+@keyframes nebulaDrift{
+  from{ filter:hue-rotate(0deg) brightness(1); transform:scale(1); }
+  to{ filter:hue-rotate(18deg) brightness(1.18); transform:scale(1.06); }
+}
+
+/* Two parallax star layers drifting at different speeds = depth */
+.stars{
+  opacity:.85;
+  background-image:
+    radial-gradient(#bdefff 1.4px, transparent 1.6px),
+    radial-gradient(#ffffff 1px, transparent 1.2px),
+    radial-gradient(#5fc9ff 1px, transparent 1.2px);
+  background-size:190px 190px, 120px 120px, 260px 260px;
+  background-position:20px 30px, 60px 80px, 140px 40px;
+  animation: starDrift 90s linear infinite;
+}
+.stars::after{
+  content:""; position:absolute; inset:-60% 0 0 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,.9) 1px, transparent 1.3px),
+    radial-gradient(rgba(140,220,255,.8) 1.2px, transparent 1.5px);
+  background-size:150px 150px, 230px 230px;
+  background-position:40px 90px, 110px 20px;
+  animation: starDriftNear 55s linear infinite;
+}
+@keyframes starDrift{
+  from{ background-position:20px 30px, 60px 80px, 140px 40px; }
+  to{ background-position:20px 1020px, 60px 680px, 140px 540px; }
+}
+@keyframes starDriftNear{
+  from{ transform:translateY(0); }
+  to{ transform:translateY(38%); }
+}
+
+/* 3D perspective grid floor across the whole page bottom */
+body::before{
+  content:""; position:fixed; left:-25%; right:-25%; bottom:-12vh; height:52vh;
+  z-index:-3; pointer-events:none;
+  background:
+    linear-gradient(rgba(0,200,255,.30) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(0,200,255,.30) 1.5px, transparent 1.5px);
+  background-size:56px 56px;
+  transform:perspective(420px) rotateX(64deg);
+  transform-origin:center bottom;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 45%, #000 100%);
+          mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 45%, #000 100%);
+  animation: gridMove 2.6s linear infinite;
+}
+@keyframes gridMove{
+  from{ background-position:0 0, 0 0; }
+  to{ background-position:0 56px, 0 0; }
+}
+
+/* Floating glowing orbs for extra depth */
+body::after{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(circle 90px at 12% 22%, rgba(0,190,255,.20), transparent 70%),
+    radial-gradient(circle 130px at 88% 30%, rgba(130,70,255,.16), transparent 70%),
+    radial-gradient(circle 70px at 78% 78%, rgba(0,255,190,.12), transparent 70%),
+    radial-gradient(circle 60px at 25% 85%, rgba(0,150,255,.14), transparent 70%);
+  animation: orbFloat 16s ease-in-out infinite alternate;
+}
+@keyframes orbFloat{
+  from{ transform:translateY(0) scale(1); }
+  to{ transform:translateY(-34px) scale(1.05); }
+}
+
+/* Hero rings tilted in 3D like orbiting planets */
+.hero-photo{ perspective:900px; }
+.ring-a{ transform:rotateX(58deg); animation:ringOrbitA 14s linear infinite; }
+.ring-b{ transform:rotateX(64deg) rotateZ(12deg); }
+.ring-c{ transform:rotateX(70deg) rotateZ(-10deg); }
+@keyframes ringOrbitA{
+  from{ transform:rotateX(58deg) rotateZ(0deg); }
+  to{ transform:rotateX(58deg) rotateZ(360deg); }
+}
+.photo-circle{ animation:photoFloat 5s ease-in-out infinite; }
+@keyframes photoFloat{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-12px); }
+}
+.ai-hud{ animation:hudFloat 6s ease-in-out infinite; }
+.floating-code{ animation:hudFloat 7s ease-in-out infinite reverse; }
+@keyframes hudFloat{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-9px); }
+}
+
+/* Cards lift with a 3D tilt on hover */
+.card{ transform-style:preserve-3d; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.skill:hover,.project:hover{
+  transform:perspective(700px) rotateX(6deg) rotateY(-6deg) translateY(-6px);
+  box-shadow:0 24px 45px rgba(0,140,255,.20);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .space,.stars,.stars::after,body::before,body::after,
+  .ring-a,.photo-circle,.ai-hud,.floating-code{ animation:none !important; }
+}

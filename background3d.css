@@ -88,3 +88,12 @@ body::after{
   .space,.stars,.stars::after,body::before,body::after,
   
 }
+
+/* Bigger top menu */
+nav a{ font-size:13px; padding:12px 13px; font-weight:600; }
+.brand strong{ font-size:15px; }
+.brand small{ font-size:10px; }
+.download{ font-size:12px; padding:11px 17px; }
+@media (max-width:950px){
+  nav a{ font-size:14px; padding:13px; }
+}

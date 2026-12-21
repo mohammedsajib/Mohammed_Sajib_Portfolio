@@ -152,3 +152,9 @@ input,textarea{ font-size:13px; padding:13px; }
   .project p{ font-size:11px; }
   .section-title h2{ font-size:24px; }
 }
+
+/* Footer profile picture instead of MS logo */
+.footer-pic{
+  width:46px; height:46px; border-radius:50%; object-fit:cover; object-position:center top;
+  border:2px solid #08bfff; box-shadow:0 0 14px rgba(0,175,255,.55);
+}
